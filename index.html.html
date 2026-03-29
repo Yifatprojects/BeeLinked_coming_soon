@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BeeLinked — Coming Soon</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --yellow:      #f5c518;
+      --yellow-soft: #fde68a;
+      --yellow-pale: #fef9e7;
+      --slate-900:   #0f172a;
+      --slate-800:   #1e293b;
+      --slate-700:   #334155;
+      --slate-500:   #64748b;
+      --slate-300:   #cbd5e1;
+      --slate-100:   #f1f5f9;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--slate-900);
+      color: var(--slate-100);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ── Background honeycomb pattern ─────────────────────────── */
+    .bg-pattern {
+      position: fixed;
+      inset: 0;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0-6l22-13V19L28 6 6 19v28l22 13z' fill='%23f5c518'/%3E%3C/svg%3E");
+      background-size: 56px 100px;
+      pointer-events: none;
+    }
+
+    /* ── Glow blobs ───────────────────────────────────────────── */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    .blob-1 {
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, rgba(245,197,24,.18), transparent 70%);
+      top: -140px; left: -140px;
+    }
+    .blob-2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(253,230,138,.12), transparent 70%);
+      bottom: -100px; right: -100px;
+      animation-delay: -6s;
+    }
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(40px, 30px) scale(1.06); }
+    }
+
+    /* ── Card ─────────────────────────────────────────────────── */
+    .card {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      padding: 56px 48px 48px;
+      max-width: 560px;
+      width: calc(100% - 32px);
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid rgba(245, 197, 24, 0.18);
+      border-radius: 28px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.04) inset,
+        0 32px 80px rgba(0,0,0,.5),
+        0 0 60px rgba(245,197,24,.06);
+      animation: fadeUp .9s cubic-bezier(.22,1,.36,1) both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Logo ─────────────────────────────────────────────────── */
+    .logo-wrap {
+      margin-bottom: 28px;
+      animation: fadeUp .9s .1s cubic-bezier(.22,1,.36,1) both;
+    }
+    .logo-wrap img {
+      height: 72px;
+      width: auto;
+      filter: drop-shadow(0 4px 20px rgba(245,197,24,.35));
+    }
+
+    /* ── "Coming Soon" pill ───────────────────────────────────── */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(245,197,24,.12);
+      border: 1px solid rgba(245,197,24,.3);
+      color: var(--yellow);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      animation: fadeUp .9s .2s cubic-bezier(.22,1,.36,1) both;
+    }
+    .pill-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--yellow);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: .5; transform: scale(.75); }
+    }
+
+    /* ── Heading ──────────────────────────────────────────────── */
+    h1 {
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      line-height: 1.1;
+      text-align: center;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #fff 30%, var(--yellow-soft) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeUp .9s .3s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    /* ── Tagline ──────────────────────────────────────────────── */
+    .tagline {
+      font-size: clamp(14px, 2.4vw, 16px);
+      line-height: 1.7;
+      text-align: center;
+      color: var(--slate-300);
+      max-width: 420px;
+      margin-bottom: 40px;
+      animation: fadeUp .9s .4s cubic-bezier(.22,1,.36,1) both;
+    }
+    .tagline strong {
+      color: var(--yellow-soft);
+      font-weight: 600;
+    }
+
+    /* ── Divider ──────────────────────────────────────────────── */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245,197,24,.25), transparent);
+      margin-bottom: 32px;
+      animation: fadeUp .9s .45s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    /* ── Notify form ──────────────────────────────────────────── */
+    .notify-form {
+      width: 100%;
+      display: flex;
+      gap: 10px;
+      animation: fadeUp .9s .5s cubic-bezier(.22,1,.36,1) both;
+    }
+    .notify-form input {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(245,197,24,.2);
+      background: rgba(15,23,42,.6);
+      color: var(--slate-100);
+      font-size: 14px;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .notify-form input::placeholder { color: var(--slate-500); }
+    .notify-form input:focus { border-color: rgba(245,197,24,.55); }
+    .notify-form button {
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--yellow), #e6a800);
+      color: var(--slate-900);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity .2s, transform .15s;
+      box-shadow: 0 4px 20px rgba(245,197,24,.3);
+    }
+    .notify-form button:hover  { opacity: .9; transform: translateY(-1px); }
+    .notify-form button:active { opacity: 1;  transform: translateY(0); }
+
+    .success-msg {
+      display: none;
+      font-size: 13px;
+      color: #86efac;
+      text-align: center;
+      margin-top: 10px;
+      animation: fadeUp .5s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    /* ── Footer ───────────────────────────────────────────────── */
+    footer {
+      position: fixed;
+      bottom: 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+      letter-spacing: .04em;
+      z-index: 10;
+      animation: fadeUp .9s .7s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 40px 24px 36px; }
+      .notify-form { flex-direction: column; }
+      .notify-form button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-pattern"></div>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <div class="card">
+
+    <div class="logo-wrap">
+      <img src="logo.png" alt="BeeLinked logo" />
+    </div>
+
+    <div class="pill">
+      <span class="pill-dot"></span>
+      Coming Soon
+    </div>
+
+    <h1>Something sweet<br>is on its way</h1>
+
+    <p class="tagline">
+      <strong>BeeLinked:</strong> Connecting the people and the data behind
+      every hive, every crew, and every orchard.
+    </p>
+
+    <div class="divider"></div>
+
+    <form class="notify-form" onsubmit="handleNotify(event)">
+      <input type="email" placeholder="Enter your email for early access" required />
+      <button type="submit">Notify me</button>
+    </form>
+    <p class="success-msg" id="successMsg">✓ You're on the list — we'll be in touch!</p>
+
+  </div>
+
+  <footer>© 2026 BeeLinked · All rights reserved</footer>
+
+  <script>
+    function handleNotify(e) {
+      e.preventDefault();
+      e.target.style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
